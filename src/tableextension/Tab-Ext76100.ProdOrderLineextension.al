@@ -20,7 +20,7 @@ tableextension 76100 "Prod. Order Line extension" extends "Prod. Order Line"
         {
             //      DataClassification = ToBeClassified;
             fieldclass = FlowField;
-            CalcFormula = lookup("Item Variant"."Variant Code" where("Item No." = field("Item No."), "Variant Code" = field("Variant Code")));
+            CalcFormula = lookup("Item Variant"."Variant Code" where("Item No." = field("Item No."), "Code" = field("Variant Code")));
         }
     }
 

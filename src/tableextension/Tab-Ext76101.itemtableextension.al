@@ -39,6 +39,13 @@ tableextension 76101 "item table extension" extends item
         {
             DataClassification = ToBeClassified;
         }
+        field(76110; "Buyer Group"; Code[50])
+        {
+            Caption = 'Buyer Group';
+            DataClassification = CustomerContent;
+            TableRelation = "SIGMA Lookup - V3".Code
+                WHERE(Type = CONST("Buyer Group"));
+        }
 
 
     }

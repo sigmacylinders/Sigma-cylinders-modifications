@@ -32,6 +32,11 @@ pageextension 76100 "item list extension SCM" extends "Item List"
                 ApplicationArea = All;
                 ToolTip = 'Specifies the cylinder category of the item.';
             }
+            field("Buyer Group"; Rec."Buyer Group")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the buyer group of the item.';
+            }
             field(Scrap; Rec.Scrap)
             {
                 ApplicationArea = All;

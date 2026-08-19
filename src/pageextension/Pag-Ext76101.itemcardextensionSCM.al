@@ -33,6 +33,11 @@ pageextension 76101 "item card extension SCM" extends "Item card"
                 ApplicationArea = All;
                 ToolTip = 'Specifies the cylinder category of the item.';
             }
+            field("Buyer Group"; Rec."Buyer Group")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the buyer group of the item.';
+            }
 
 
 

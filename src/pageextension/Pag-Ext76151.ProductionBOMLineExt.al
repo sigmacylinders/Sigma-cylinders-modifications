@@ -38,7 +38,21 @@ pageextension 76151 "Production BOM Line Ext" extends "Production BOM Version Li
                 ApplicationArea = All;
                 ToolTip = 'Specifies the work center scrap percentage. It is added to the scrap tolerance to make up the Scrap % of this line.';
             }
+            field(Notes; Rec.Notes)
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Notes field.', Comment = '%';
+            }
         }
+        addafter("Unit of Measure Code")
+        {
+            field("Slit Per sheet"; Rec."Slit Per sheet")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the number of slits per sheet for this production BOM line.';
+            }
+        }
+
         addafter("Quantity per")
         {
             field("Qty per net"; Rec."Qty per net")

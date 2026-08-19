@@ -382,6 +382,80 @@ codeunit 76100 "Sigma Modif. Func and Subs"
         Page.Run(Page::"Transfer Orders", TransferHeader);
     end;
 
+    procedure CreateReverseTransferOrder(TransRcptHeader: Record "Transfer Receipt Header")
+    var
+        TransRcptLine: Record "Transfer Receipt Line";
+        TransferHeader: Record "Transfer Header";
+        TransferLine: Record "Transfer Line";
+        InventorySetup: Record "Inventory Setup";
+        NoSeriesMgt: Codeunit "No. Series";
+        TransferOrderNo: Code[20];
+        LineNo: Integer;
+        ConfirmReverseQst: Label 'Create a transfer order that moves the items on posted transfer receipt %1 back from %2 to %3?', Comment = '%1 = receipt no., %2 = transfer-to code, %3 = transfer-from code';
+        NoLinesErr: Label 'Posted transfer receipt %1 has no item lines to reverse.', Comment = '%1 = receipt no.';
+    begin
+        TransRcptHeader.TestField("Transfer-from Code");
+        TransRcptHeader.TestField("Transfer-to Code");
+
+        TransRcptLine.SetRange("Document No.", TransRcptHeader."No.");
+        TransRcptLine.SetFilter("Item No.", '<>%1', '');
+        TransRcptLine.SetFilter(Quantity, '<>%1', 0);
+        if TransRcptLine.IsEmpty() then
+            Error(NoLinesErr, TransRcptHeader."No.");
+
+        if not Confirm(ConfirmReverseQst, false, TransRcptHeader."No.", TransRcptHeader."Transfer-to Code", TransRcptHeader."Transfer-from Code") then
+            exit;
+
+        //   InventorySetup.Get();
+        //  InventorySetup.TestField("Transfer Order Nos.");
+
+        //  TransferOrderNo := NoSeriesMgt.GetNextNo(InventorySetup."Transfer Order Nos.", WorkDate(), true);
+
+        TransferHeader.Init();
+        TransferHeader.Insert(true);
+        //  TransferHeader."No." := TransferOrderNo;
+        // Locations are swapped: the receipt's destination becomes the new order's source.
+        TransferHeader.Validate("Transfer-from Code", TransRcptHeader."Transfer-to Code");
+        TransferHeader.Validate("Transfer-to Code", TransRcptHeader."Transfer-from Code");
+        TransferHeader.Validate("Direct Transfer", TransRcptHeader."Direct Transfer");
+        if not TransRcptHeader."Direct Transfer" then
+            TransferHeader.Validate("In-Transit Code", TransRcptHeader."In-Transit Code");
+        TransferHeader.Validate("Posting Date", WorkDate());
+        TransferHeader.Validate("Shipment Date", WorkDate());
+        TransferHeader.Validate("Receipt Date", WorkDate());
+        TransferHeader."Shortcut Dimension 1 Code" := TransRcptHeader."Shortcut Dimension 1 Code";
+        TransferHeader."Shortcut Dimension 2 Code" := TransRcptHeader."Shortcut Dimension 2 Code";
+        TransferHeader."Dimension Set ID" := TransRcptHeader."Dimension Set ID";
+        TransferHeader."Parent Transfer Order #" := TransRcptHeader."Parent Transfer Order #";
+        TransferHeader."Production Order No." := TransRcptHeader."Production Order No.";
+        TransferHeader.Modify();
+
+        TransRcptLine.FindSet();
+        repeat
+            LineNo += 10000;
+            TransferLine.Init();
+            TransferLine."Document No." := TransferHeader."No.";
+            TransferLine."Line No." := LineNo;
+            TransferLine.Validate("Item No.", TransRcptLine."Item No.");
+            if TransRcptLine."Variant Code" <> '' then
+                TransferLine.Validate("Variant Code", TransRcptLine."Variant Code");
+            if TransRcptLine."Unit of Measure Code" <> '' then
+                TransferLine.Validate("Unit of Measure Code", TransRcptLine."Unit of Measure Code");
+            TransferLine.Validate(Quantity, TransRcptLine.Quantity);
+            // The bin the items were received into is the bin they now ship out of.
+            if TransRcptLine."Transfer-To Bin Code" <> '' then
+                TransferLine.Validate("Transfer-from Bin Code", TransRcptLine."Transfer-To Bin Code");
+            TransferLine.Description := TransRcptLine.Description;
+            TransferLine."Description 2" := TransRcptLine."Description 2";
+            TransferLine."Shortcut Dimension 1 Code" := TransRcptLine."Shortcut Dimension 1 Code";
+            TransferLine."Shortcut Dimension 2 Code" := TransRcptLine."Shortcut Dimension 2 Code";
+            TransferLine."Dimension Set ID" := TransRcptLine."Dimension Set ID";
+            TransferLine.Insert(true);
+        until TransRcptLine.Next() = 0;
+
+        Page.Run(Page::"Transfer Order", TransferHeader);
+    end;
+
     var
         myInt: Integer;
 }

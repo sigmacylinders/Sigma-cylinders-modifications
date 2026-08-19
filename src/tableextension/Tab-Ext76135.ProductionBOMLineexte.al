@@ -52,6 +52,16 @@ tableextension 76135 "Production BOM Line exte" extends "Production BOM Line"
             DecimalPlaces = 0 : 5;
             MinValue = 0;
         }
+        field(76106; "Notes"; Text[150])
+        {
+            DataClassification = ToBeClassified;
+        }
+        field(76107; "Slit Per sheet"; Integer)
+        {
+            Caption = 'Slit Per sheet';
+            DataClassification = ToBeClassified;
+            MinValue = 0;
+        }
 
     }
 
