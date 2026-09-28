@@ -11,6 +11,34 @@ pageextension 76100 "item list extension SCM" extends "Item List"
         //         ToolTip = 'Specifies the alternative number of the item.';
         //     }
         // }
+        addafter("Item Category Code")
+        {
+            field("Category 2 Code"; Rec."Category 2 Code")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the second category code of the item.';
+            }
+            field("Category 3 Code"; Rec."Category 3 Code")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the third category code of the item.';
+            }
+            field("Category 4 Code"; Rec."Category 4 Code")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the fourth category code of the item.';
+            }
+            field("Category 5 Code"; Rec."Category 5 Code")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the fifth category code of the item.';
+            }
+            field("Category 6 Code"; Rec."Category 6 Code")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the sixth category code of the item.';
+            }
+        }
 
         addafter(description)
         {
@@ -91,6 +119,18 @@ pageextension 76100 "item list extension SCM" extends "Item List"
                     Rec.SetRange("Location Filter");
                     Rec.MarkedOnly(false);
                 end;
+            }
+        }
+
+        addafter("Inventory by Location")
+        {
+            action("Inventory by Location Sigma")
+            {
+                ApplicationArea = InventoryAnalysis;
+                Caption = 'Analyze Inventory by Location Sigma';
+                Image = NonStockItem;
+                RunObject = Query "Inventory by Location Sigma";
+                ToolTip = 'Analyze (group, summarize, pivot) your Item Ledger Entries with related Location master data.';
             }
         }
 

@@ -4,6 +4,12 @@ pageextension 76138 GLEntriesExt extends "General Ledger Entries"
     {
         addlast(Control1)
         {
+            field("Description 2"; Rec."Description 2")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                ToolTip = 'Specifies an additional description for this entry.';
+            }
             field("Foreign Service"; Rec."Foreign Service")
             {
                 ApplicationArea = All;

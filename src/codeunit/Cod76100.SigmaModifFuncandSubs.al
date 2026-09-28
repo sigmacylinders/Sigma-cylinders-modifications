@@ -1,4 +1,4 @@
-codeunit 76100 "Sigma Modif. Func and Subs"
+﻿codeunit 76100 "Sigma Modif. Func and Subs"
 {
     trigger OnRun()
     begin
@@ -279,6 +279,7 @@ codeunit 76100 "Sigma Modif. Func and Subs"
     local procedure TransferForeignServiceToGLEntry(var GLEntry: Record "G/L Entry"; GenJournalLine: Record "Gen. Journal Line")
     begin
         GLEntry."Foreign Service" := GenJournalLine."Foreign Service";
+        GLEntry."Description 2" := GenJournalLine."Description 2";
     end;
 
     // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post", 'OnAfterPostJournalLine', '', false, false)]

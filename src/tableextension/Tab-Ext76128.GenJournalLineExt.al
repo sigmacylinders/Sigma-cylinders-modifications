@@ -7,5 +7,10 @@ tableextension 76128 GenJournalLineExt extends "Gen. Journal Line"
             Caption = 'Foreign Service';
             DataClassification = CustomerContent;
         }
+        field(76137; "Description 2"; Text[100])
+        {
+            Caption = 'Description 2';
+            DataClassification = CustomerContent;
+        }
     }
 }
