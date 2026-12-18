@@ -26,5 +26,10 @@ pageextension 76129 "ILE Page ItemNo2 Ext" extends "Item Ledger Entries"
                 ToolTip = 'Specifies the Purchase Order No. related to this entry.';
             }
         }
+
+        modify("Source Description")
+        { Visible = true; }
     }
+
+
 }

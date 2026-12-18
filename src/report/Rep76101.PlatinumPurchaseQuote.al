@@ -1162,7 +1162,7 @@ report 76101 "Platinum Purchase Quote"
     begin
         GLSetup.Get();
         PurchSetup.Get();
-        CompanyInfo.SetAutoCalcFields(Picture, SigmaLogo, WarrantyLogo, SocialMediaLogo);
+        CompanyInfo.SetAutoCalcFields(Picture, SigmaLogo, WarrantyLogo, SocialMediaLogo, HonorLogo);
         CompanyInfo.Get();
 
         OnAfterInitReport();

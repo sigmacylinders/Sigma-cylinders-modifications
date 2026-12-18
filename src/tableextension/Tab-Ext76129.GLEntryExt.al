@@ -12,5 +12,10 @@ tableextension 76129 GLEntryExt extends "G/L Entry"
             Caption = 'Description 2';
             DataClassification = CustomerContent;
         }
+        field(76138; "Cash Client Name"; Text[100])
+        {
+            Caption = 'Cash Client Name';
+            DataClassification = CustomerContent;
+        }
     }
 }

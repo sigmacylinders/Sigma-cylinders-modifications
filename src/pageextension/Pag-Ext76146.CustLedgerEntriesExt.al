@@ -1,5 +1,18 @@
 pageextension 76146 "Cust. Ledger Entries Ext." extends "Customer Ledger Entries"
 {
+    layout
+    {
+        addafter("Customer Name")
+        {
+            field("Cash Client Name"; Rec."Cash Client Name")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                ToolTip = 'Specifies the name of the cash client.';
+            }
+        }
+    }
+
     actions
     {
         addlast(reporting)

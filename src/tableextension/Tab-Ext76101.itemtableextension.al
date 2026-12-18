@@ -2,10 +2,12 @@ tableextension 76101 "item table extension" extends item
 {
     fields
     {
-        field(76105; Classification; Enum "Item Classification")
+        field(76105; Classification; Code[50])
         {
             Caption = 'Classification';
             DataClassification = CustomerContent;
+            TableRelation = "SIGMA Lookup - V3".Code
+                WHERE(Type = CONST("Item Classification"));
         }
         field(76106; "Sort Code"; Integer)
         {

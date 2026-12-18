@@ -21,5 +21,7 @@ tableextension 76126 "ILE ItemNo2 Ext" extends "Item Ledger Entry"
             CalcFormula = lookup("Purch. Rcpt. Header"."Order No." where("No." = field("Document No.")));
             Editable = false;
         }
+
     }
+
 }

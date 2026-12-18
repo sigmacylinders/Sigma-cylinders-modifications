@@ -48,6 +48,7 @@ pageextension 76116 "Purchase Order Exten" extends "Purchase Order"
         PurchaseLine.SetRange("Document Type", Rec."Document Type");
         PurchaseLine.SetRange("Document No.", Rec."No.");
         PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine.setrange("drop shipment", false);//added by AI 02/10/2026
         if PurchaseLine.FindSet() then
             repeat
                 PurchaseLine.TestField("Location Code");

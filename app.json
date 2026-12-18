@@ -2,7 +2,7 @@
   "id": "ffb9ee15-8b76-4fc5-9c59-40b6923aaace",
   "name": "Sigma cylinders modifications",
   "publisher": "RJ Group Publisher",
-  "version": "27.0.0.67",
+  "version": "29.0.0.80",
   "brief": "",
   "privacyStatement": "",
   "description": "",
@@ -20,12 +20,12 @@
       "id": "24e7c5ca-44f4-4a3e-8ad8-23fdef0f81bd",
       "name": "Sigma Cylinders",
       "publisher": "Invent Solutions",
-      "version": "1.0.1.32"
+      "version": "1.0.1.43"
     }
   ],
   "screenshots": [],
   "platform": "1.0.0.0",
-  "application": "26.0.0.0",
+  "application": "29.0.0.0",
   "idRanges": [
     {
       "from": 76100,
@@ -37,7 +37,7 @@
     "allowDownloadingSource": false,
     "includeSourceInSymbolFile": false
   },
-  "runtime": "15.0",
+  "runtime":"18.0",
   "features": [
     "NoImplicitWith"
   ]

@@ -19,5 +19,10 @@ permissionset 76100 GeneratedPermission
         table "Item Subcategory Code" = X,
         page "Item Subcategory Codes" = X,
         codeunit "Price List Import Mgt." = X,
-        page "Delete Transfer Orders" = X;
+        page "Delete Transfer Orders" = X,
+        codeunit "Sales Order User Defaults" = X,
+        codeunit "Sales Order Release Validation" = X,
+        tabledata "Posted Sales Invoice Line Copy" = RIMD,
+        table "Posted Sales Invoice Line Copy" = X,
+        page "Posted Sales Inv. Line Copies" = X;
 }

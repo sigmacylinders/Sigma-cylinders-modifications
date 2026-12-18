@@ -1,5 +1,7 @@
 ﻿codeunit 76100 "Sigma Modif. Func and Subs"
 {
+    Permissions = tabledata "Item Ledger Entry" = m;
+
     trigger OnRun()
     begin
 
@@ -280,6 +282,31 @@
     begin
         GLEntry."Foreign Service" := GenJournalLine."Foreign Service";
         GLEntry."Description 2" := GenJournalLine."Description 2";
+        GLEntry."Cash Client Name" := GenJournalLine."Cash Client Name";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeSalesInvHeaderInsert', '', false, false)]
+    local procedure CopyCashClientNameToPostedInv(var SalesInvHeader: Record "Sales Invoice Header"; var SalesHeader: Record "Sales Header")
+    begin
+        SalesInvHeader."Cash Client Name" := SalesHeader."Cash Client Name";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforeSalesCrMemoHeaderInsert', '', false, false)]
+    local procedure CopyCashClientNameToPostedCrMemo(var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; var SalesHeader: Record "Sales Header")
+    begin
+        SalesCrMemoHeader."Cash Client Name" := SalesHeader."Cash Client Name";
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Gen. Journal Line", 'OnAfterCopyGenJnlLineFromSalesHeader', '', false, false)]
+    local procedure CopyCashClientNameToGenJnlLine(SalesHeader: Record "Sales Header"; var GenJournalLine: Record "Gen. Journal Line")
+    begin
+        GenJournalLine."Cash Client Name" := SalesHeader."Cash Client Name";
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Cust. Ledger Entry", 'OnAfterCopyCustLedgerEntryFromGenJnlLine', '', false, false)]
+    local procedure CopyCashClientNameToCustLedgEntry(var CustLedgerEntry: Record "Cust. Ledger Entry"; GenJournalLine: Record "Gen. Journal Line")
+    begin
+        CustLedgerEntry."Cash Client Name" := GenJournalLine."Cash Client Name";
     end;
 
     // [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post", 'OnAfterPostJournalLine', '', false, false)]
@@ -456,6 +483,21 @@
 
         Page.Run(Page::"Transfer Order", TransferHeader);
     end;
+
+    // Default costing method for new items is Average instead of FIFO
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterInsertEvent, '', false, false)]
+    local procedure SetAverageCostingMethodOnBeforeInsertItem(var Rec: Record Item)
+    begin
+        if Rec.IsTemporary() then
+            exit;
+
+        if Rec."Costing Method" = Rec."Costing Method"::FIFO then
+            Rec."Costing Method" := Rec."Costing Method"::Average;
+    end;
+
+
+
+
 
     var
         myInt: Integer;

@@ -34,6 +34,8 @@ codeunit 76102 "Purch. Order Dim. Validation"
         // Dimension 5 (Shortcut Dimension 8)
         if PurchSetup."Dimension 5 Mandatory on PO" then
             CheckDimSetEntry(PurchaseHeader."Dimension Set ID", GLSetup."Shortcut Dimension 8 Code", 8);
+
+
     end;
 
 

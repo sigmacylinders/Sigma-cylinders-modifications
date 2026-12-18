@@ -10,7 +10,6 @@ enum 76101 "Item Classification"
     {
         Caption = 'Certified';
     }
-
     value(2; "New")
     {
         Caption = 'New';

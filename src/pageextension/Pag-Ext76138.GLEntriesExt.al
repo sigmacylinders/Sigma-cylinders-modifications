@@ -16,6 +16,12 @@ pageextension 76138 GLEntriesExt extends "General Ledger Entries"
                 Editable = false;
                 ToolTip = 'Specifies if this entry is related to a foreign service.';
             }
+            field("Cash Client Name"; Rec."Cash Client Name")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                ToolTip = 'Specifies the name of the cash client.';
+            }
         }
     }
 }

@@ -9,7 +9,7 @@ table 76100 "SIGMA Lookup - V3"
         field(1; "Type"; Option)
         {
             DataClassification = ToBeClassified;
-            OptionMembers = " ","WEEKNO","Vendor Catgeory","COUNTRY","Company","Cylinder Category","Buyer Group";
+            OptionMembers = " ","WEEKNO","Vendor Catgeory","COUNTRY","Company","Cylinder Category","Buyer Group","Item Classification";
 
         }
         field(2; "Code"; code[50])
