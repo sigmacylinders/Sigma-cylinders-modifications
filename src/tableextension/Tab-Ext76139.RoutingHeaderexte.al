@@ -9,6 +9,20 @@ tableextension 76139 "Routing Header exte" extends "Routing Header"
             FieldClass = FlowField;
             CalcFormula = lookup(Item."Engineering Code" where("No. 2" = field("No.")));
         }
+        field(76102; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup(Item."No." where("Routing No." = field("No.")));
+        }
+        field(76103; "Item No. 2"; Code[20])
+        {
+            Caption = 'Item No. 2';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup(Item."No. 2" where("Routing No." = field("No.")));
+        }
     }
 
     keys

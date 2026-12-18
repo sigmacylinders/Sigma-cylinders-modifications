@@ -9,6 +9,20 @@ tableextension 76137 "Production BOM Header extem" extends "Production BOM Heade
             FieldClass = FlowField;
             CalcFormula = lookup(Item."Engineering Code" where("No. 2" = field("No.")));
         }
+        field(76102; "Item No."; Code[20])
+        {
+            Caption = 'Item No.';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup(Item."No." where("Production BOM No." = field("No.")));
+        }
+        field(76103; "Item No. 2"; Code[20])
+        {
+            Caption = 'Item No. 2';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup(Item."No. 2" where("Production BOM No." = field("No.")));
+        }
     }
 
     keys

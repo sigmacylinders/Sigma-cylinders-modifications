@@ -15,6 +15,13 @@ tableextension 76162 "BOM Buffer extension" extends "BOM Buffer"
             FieldClass = FlowField;
             CalcFormula = exist(Item where("No." = field("No."), scrap = CONST(true)));
         }
+        field(76102; "Item Engineering Code"; Code[100])
+        {
+            Caption = 'Item Engineering Code';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup(Item."Engineering Code" where("No." = field("No.")));
+        }
 
     }
 

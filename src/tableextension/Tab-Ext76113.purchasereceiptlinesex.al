@@ -14,6 +14,20 @@ tableextension 76113 "purchase receipt lines ex" extends "Purch. Rcpt. Line"
             FieldClass = FlowField;
             CalcFormula = lookup("Purchase Header"."Vendor Invoice No." where("No." = field("Order No.")));
         }
+        field(76102; "Item No. 2"; Code[20])
+        {
+            Caption = 'Item No. 2';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup(Item."No. 2" where("No." = field("No.")));
+        }
+        field(76103; "Item Engineering Code"; Code[100])
+        {
+            Caption = 'Item Engineering Code';
+            Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup(Item."Engineering Code" where("No." = field("No.")));
+        }
     }
 
     keys

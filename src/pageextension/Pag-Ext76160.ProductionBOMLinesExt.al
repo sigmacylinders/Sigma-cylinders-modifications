@@ -2,6 +2,20 @@ pageextension 76160 "Production BOM Lines Ext" extends "Production BOM Lines"
 {
     layout
     {
+        addafter("No.")
+        {
+            field("Item No. 2"; Rec."Item No. 2")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Shows the alternate item number (Item."No. 2") for this production BOM line.';
+            }
+            field("Item Engineering Code"; Rec."Item Engineering Code")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                ToolTip = 'Shows the Engineering Code (Item."Engineering Code") for this production BOM line.';
+            }
+        }
         addbefore("Scrap %")
         {
             field("Scrap Tolerance"; Rec."Scrap Tolerance")

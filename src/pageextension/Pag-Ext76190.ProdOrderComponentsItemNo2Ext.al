@@ -1,0 +1,20 @@
+pageextension 76190 "Prod. Order Comp. No2 Ext" extends "Prod. Order Components"
+{
+    layout
+    {
+        addafter("Item No.")
+        {
+            field("Item No. 2"; Rec."Item No. 2")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Shows the alternate item number (Item."No. 2") for this component.';
+            }
+            field("Item Engineering Code"; Rec."Item Engineering Code")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                ToolTip = 'Shows the Engineering Code (Item."Engineering Code") for this component.';
+            }
+        }
+    }
+}
